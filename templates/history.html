@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+    <table class="table table-dark table-borderless">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Stock</th>
+                <th>Current price</th>
+                <th>Shares</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in transactions %}
+            <tr>
+                <td>{{ row["id"] }}</td>
+                <td>{{ row["stock"] }}</td>
+                <td>{{ row["price"] | usd }}</td>
+                <td>{{ row["shares"] }}</td>
+                <td>{{ row["action"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

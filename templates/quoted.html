@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <div>
+        <h1>The Price of "{{ stock.name }}" ({{ stock.symbol  }}) is = {{ stock.price | usd }}</h1>
+    </div>
+    <form action="/buy" method="post">
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="shares" placeholder="No. of shares" type="number">
+            <input type="hidden" name="symbol" value="{{ stock.symbol }}">
+        <button class="btn btn-success" type="submit">Buy</button>
+    </form>
+{% endblock %}
+

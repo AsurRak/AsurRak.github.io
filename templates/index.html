@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+{% block main %}
+<table class="table table-dark table-borderless">
+    <thead>
+        <tr>
+            <th>Stock</th>
+            <th>Shares</th>
+            <th>Price</th>
+            <th>Current Price</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% if not transactions %}
+            <p>You don't have any stocks yet!</p>
+        {% else %}
+            {% for row in transactions %}
+            <tr>
+                <td>{{ row["stock"] }}</td>
+                <td>{{ row["shares"] }}</td>
+                <td>{{ row["price"] | usd }}</td>
+                <td>{{ row["c_price"] | usd }}</td>
+            </tr>
+            {% endfor %}
+        {% endif %}
+    </tbody>
+</table>
+<h3 class="font-weight-bold p-2 mb-2 bg-success text-white" align=center >Remaining cash = {{ cash | usd }}</h3>
+<h3 class="font-weight-bold p-2 mb-2 bg-success text-white" align=center >Total shares = {{ total_shares }}</h3>
+<h3 class="font-weight-bold p-2 mb-2 bg-success text-white" align=center >Current Total value of shares = {{ c_value | usd }}</h3>
+{% endblock %}
+
+
+
